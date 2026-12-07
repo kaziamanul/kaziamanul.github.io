@@ -1,0 +1,843 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark" data-biome="kyoto">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Node Router — A Zen Path Puzzle | Kazi Aman</title>
+  <meta name="description" content="Node Router is a calm, zero-timer Android path puzzle featuring 135 handcrafted levels, 7 living biomes, Dual-Mode Ghost Hints, Daily Zen Trio, and ad-free Endless Zen.">
+  <meta name="author" content="Kazi Aman">
+  <link rel="canonical" href="https://kaziamanul.github.io/node-router/">
+
+  <!-- Open Graph / Social -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Node Router — A Zen Path Puzzle">
+  <meta property="og:description" content="No Timers. No Rush. Connect luminous nodes across smoked-glass grids through 135 levels and 7 living biomes.">
+  <meta property="og:url" content="https://kaziamanul.github.io/node-router/">
+  <meta property="og:image" content="https://kaziamanul.github.io/assets/images/node-router/feature-graphic.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Node Router — A Zen Path Puzzle">
+  <meta name="twitter:description" content="135 mindful levels, 7 living sky biomes, Daily Zen Trio, and ad-free Endless Zen on Android.">
+  <meta name="twitter:image" content="https://kaziamanul.github.io/assets/images/node-router/feature-graphic.jpg">
+
+  <link rel="icon" type="image/png" sizes="32x32" href="../assets/images/node-router/favicon-32.png">
+  <link rel="icon" type="image/png" sizes="192x192" href="../assets/images/node-router/icon-192.png">
+  <link rel="apple-touch-icon" href="../assets/images/node-router/apple-touch-icon.png">
+  <meta name="theme-color" content="#0b0816">
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('kazi-theme');
+        if (savedTheme === 'light' || savedTheme === 'dark') {
+          document.documentElement.setAttribute('data-theme', savedTheme);
+        }
+        var savedBiome = localStorage.getItem('nr-biome');
+        if (savedBiome === 'kyoto' || savedBiome === 'midnight' || savedBiome === 'aurora') {
+          document.documentElement.setAttribute('data-biome', savedBiome);
+        }
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&amp;family=Space+Grotesk:wght@600;700&amp;display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/css/styles.css">
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "VideoGame",
+    "name": "Node Router",
+    "alternateName": "Node Router: A Zen Path Puzzle",
+    "description": "A zero-timer 2D grid node-routing puzzle game for Android with 135 campaign levels, 7 living biomes, Daily Zen Trio, and ad-free Endless Zen.",
+    "url": "https://kaziamanul.github.io/node-router/",
+    "image": "https://kaziamanul.github.io/assets/images/node-router/feature-graphic.jpg",
+    "operatingSystem": "Android",
+    "applicationCategory": "GameApplication",
+    "genre": ["Puzzle", "Logic", "Casual"],
+    "author": {
+      "@type": "Person",
+      "name": "Kazi Aman",
+      "url": "https://kaziamanul.github.io/",
+      "email": "mailto:kazi.aman@proton.me"
+    }
+  }
+  </script>
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <div class="brand-group">
+        <a class="studio-back-pill" href="../" aria-label="Back to Kazi Aman studio page">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M15 18l-6-6 6-6"/>
+          </svg>
+          <span>Kazi Aman</span>
+        </a>
+        <a class="brand-link" href="./">
+          <img class="brand-mark" src="../assets/images/node-router/icon-192.png" alt="Node Router icon" width="38" height="38">
+          <span class="brand-text">
+            <span class="brand-name">Node Router</span>
+            <span class="brand-sub">A Zen Path Puzzle</span>
+          </span>
+        </a>
+      </div>
+
+      <nav class="site-nav" id="primary-nav" aria-label="Node Router navigation" data-open="false">
+        <a class="nav-link" href="#try-it">Try Puzzle</a>
+        <a class="nav-link" href="#features">Mechanics</a>
+        <a class="nav-link" href="#screenshots">Screenshots</a>
+        <a class="nav-link" href="#achievements">Achievements</a>
+        <a class="nav-link" href="#faq">FAQ</a>
+        <a class="nav-link nav-link-accent" href="https://kaziamanul.github.io/node-router/privacy.html">Privacy Policy</a>
+      </nav>
+
+      <div class="header-actions">
+        <div class="biome-switcher" role="group" aria-label="Switch living sky biome">
+          <button class="biome-btn" type="button" data-biome-choice="kyoto" aria-pressed="true">
+            <span class="biome-dot biome-dot-kyoto" aria-hidden="true"></span>
+            <span>Kyoto</span>
+          </button>
+          <button class="biome-btn" type="button" data-biome-choice="midnight" aria-pressed="false">
+            <span class="biome-dot biome-dot-midnight" aria-hidden="true"></span>
+            <span>Midnight</span>
+          </button>
+          <button class="biome-btn" type="button" data-biome-choice="aurora" aria-pressed="false">
+            <span class="biome-dot biome-dot-aurora" aria-hidden="true"></span>
+            <span>Aurora</span>
+          </button>
+        </div>
+        <button class="icon-btn" id="theme-toggle" type="button" aria-pressed="false" aria-label="Switch to light theme">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>
+          </svg>
+          <span class="icon-btn-label" data-theme-label>Dark</span>
+        </button>
+        <button class="icon-btn menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="primary-nav" aria-label="Toggle navigation menu">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"/>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main id="main-content">
+    <!-- Hero with Living Horizon Canvas -->
+    <section class="hero" aria-labelledby="nr-hero-title">
+      <canvas id="biome-horizon-canvas" class="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container">
+        <div class="hero-grid">
+          <div>
+            <div class="nr-hero-lockup">
+              <img class="nr-app-icon" src="../assets/images/node-router/icon.png" alt="Node Router official Android app icon" width="512" height="512">
+              <div>
+                <div class="status-pill" style="margin-bottom: 8px;">
+                  <span class="pulse-dot"></span>
+                  <span>Google Play Closed Testing &bull; Launching Soon</span>
+                </div>
+                <p style="font-size: 0.9rem; color: var(--text-1); font-weight: 600;">By Kazi Aman &bull; Android</p>
+              </div>
+            </div>
+
+            <h1 class="hero-title" id="nr-hero-title">
+              NODE ROUTER<br>
+              <span class="hero-gradient-text">No Timers. No Rush.</span>
+            </h1>
+
+            <p class="hero-lead">
+              A smoked-glass Zen path puzzle where every circuit sings. Connect matching node pairs, weave across 100% of open cells, and unwind inside <strong>7 living sky biomes</strong> with a reactive pentatonic soundscape.
+            </p>
+
+            <div class="btn-row">
+              <a class="play-badge-btn" href="mailto:kazi.aman@proton.me?subject=Node%20Router%20-%20Google%20Play%20Closed%20Testing%20%2F%20Launch%20Update" aria-label="Coming Soon on Google Play — Request closed testing access via email">
+                <svg width="26" height="28" viewBox="0 0 24 26" fill="none" aria-hidden="true">
+                  <path d="M2.2 1.6C1.8 2 1.5 2.7 1.5 3.6v18.8c0 .9.3 1.6.7 2l.1.1 10.6-10.6v-.2L2.3 1.5l-.1.1z" fill="#32BBFF"/>
+                  <path d="M16.4 17.4l-3.5-3.5v-.2l3.5-3.5.1.1 4.2 2.4c1.2.7 1.2 1.8 0 2.5l-4.2 2.3-.1-.1z" fill="#FFCE00"/>
+                  <path d="M16.5 17.3L12.9 13.7 2.2 24.4c.4.4 1.1.5 1.9 0l12.4-7.1z" fill="#F14336"/>
+                  <path d="M16.5 10.3L4.1 3.2c-.8-.5-1.5-.4-1.9 0l10.7 10.7 3.6-3.6z" fill="#00F076"/>
+                </svg>
+                <span class="play-badge-meta">
+                  <span class="play-badge-kicker">Coming Soon On</span>
+                  <span class="play-badge-title">Google Play</span>
+                </span>
+              </a>
+
+              <a class="btn btn-primary" href="#try-it">Try Interactive Puzzle</a>
+              <a class="btn btn-secondary" href="https://kaziamanul.github.io/node-router/privacy.html">Privacy Policy</a>
+            </div>
+
+            <div class="hero-meta-strip">
+              <span class="hero-meta-item">Want early access? <a href="mailto:kazi.aman@proton.me?subject=Node%20Router%20Closed%20Testing%20Access">Request closed-testing invite</a></span>
+              <span class="hero-meta-item">&bull; Colorblind geometric glyphs built in</span>
+            </div>
+          </div>
+
+          <div class="nr-hero-showcase">
+            <div class="phone-frame">
+              <img src="../assets/images/node-router/screen-03-kyoto-flow.png" alt="Node Router gameplay inside Kyoto Dusk biome with luminous cyan, coral, amber, and violet circuits" width="539" height="749" fetchpriority="high">
+            </div>
+            <div class="phone-frame-secondary" aria-hidden="true">
+              <img src="../assets/images/node-router/screen-04-aurora-starlight.png" alt="" width="539" height="749">
+            </div>
+          </div>
+        </div>
+
+        <div class="metrics-strip" aria-label="Game highlights">
+          <div class="glass-card metric-tile">
+            <span class="metric-value">135 Levels</span>
+            <span class="metric-label">9 Chapters &bull; 405 Campaign Stars</span>
+          </div>
+          <div class="glass-card metric-tile">
+            <span class="metric-value">7 Living Biomes</span>
+            <span class="metric-label">6 Dynamic Weather States &amp; Torii Horizons</span>
+          </div>
+          <div class="glass-card metric-tile">
+            <span class="metric-value">3 Game Modes</span>
+            <span class="metric-label">Campaign, Daily Zen Trio &amp; Ad-Free Endless</span>
+          </div>
+          <div class="glass-card metric-tile">
+            <span class="metric-value">1,000 XP</span>
+            <span class="metric-label">16 Play Games Achievements &amp; Cloud Save</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Interactive Mini-Puzzle -->
+    <section class="section" id="try-it" aria-labelledby="try-it-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Playable Web Preview</span>
+            <h2 class="section-title" id="try-it-title">Trace the Circuit</h2>
+            <p class="section-lead">Drag between matching nodes to fill 100% of the open cells. Experience the smoked-glass board, Sculpted-Slate Monoliths, and Dual-Mode Ghost Hints right here.</p>
+          </div>
+        </div>
+
+        <div class="puzzle-showcase">
+          <div class="glass-card puzzle-shell">
+            <div style="display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 10px;">
+              <div class="puzzle-level-tabs" role="group" aria-label="Choose preview puzzle">
+                <button class="puzzle-tab" type="button" data-puzzle-level="0" aria-pressed="true">1. First Spark (4&times;4)</button>
+                <button class="puzzle-tab" type="button" data-puzzle-level="1" aria-pressed="false">2. Slate Monolith (5&times;5)</button>
+                <button class="puzzle-tab" type="button" data-puzzle-level="2" aria-pressed="false">3. Kyoto Dusk (5&times;5)</button>
+              </div>
+              <button class="puzzle-tab" id="puzzle-sound-btn" type="button" aria-pressed="false" title="Toggle soft pentatonic chimes">
+                Chimes: Off
+              </button>
+            </div>
+
+            <div class="puzzle-topbar">
+              <span id="puzzle-level-desc">4&times;4 Warm-Up &bull; Fill all 16 cells</span>
+              <span class="puzzle-stats-pill" id="puzzle-stats" aria-live="polite">Moves: 0 &bull; 0%</span>
+            </div>
+
+            <div class="puzzle-board-wrap">
+              <canvas id="puzzle-canvas" width="420" height="420" aria-label="Interactive Node Router puzzle board. Drag from any colored node to its matching pair while covering every open tile."></canvas>
+              <div class="puzzle-win-overlay" id="puzzle-win-overlay" hidden>
+                <div class="puzzle-win-stars" aria-hidden="true">
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg width="30" height="30" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                  <svg width="26" height="26" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l2.9 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l7.1-1.01L12 2z"/></svg>
+                </div>
+                <h3 style="font-size: 1.45rem; color: #ffffff;">Circuit Harmonized</h3>
+                <p style="font-size: 0.94rem; color: #cbd5e1;" id="puzzle-win-meta">100% grid coverage achieved.</p>
+                <div class="btn-row" style="justify-content: center; margin-top: 6px;">
+                  <button class="btn btn-amber btn-sm" id="puzzle-next-btn" type="button">Next Sample Puzzle</button>
+                  <button class="btn btn-secondary btn-sm" id="puzzle-replay-btn" type="button">Replay</button>
+                </div>
+              </div>
+            </div>
+
+            <div class="puzzle-hud">
+              <button class="hud-btn" id="puzzle-undo-btn" type="button" disabled>Undo</button>
+              <button class="hud-btn hud-btn-hint" id="puzzle-hint-btn" type="button" data-ghost-active="false">Hint</button>
+              <button class="hud-btn hud-btn-reset" id="puzzle-reset-btn" type="button">Reset Paths</button>
+            </div>
+          </div>
+
+          <div class="puzzle-instructions">
+            <span class="section-kicker" style="margin-bottom: 0;">How It Plays</span>
+            <h3 style="font-size: clamp(1.35rem, 2.3vw, 1.85rem);">Simple to trace, deeply satisfying to master.</h3>
+            <p style="color: var(--text-1);">
+              Every puzzle in Node Router balances tactile immediacy with spatial logic. Take your time &mdash; nothing ticks down while you think.
+            </p>
+            <div class="puzzle-rule-list">
+              <div class="puzzle-rule-item">
+                <span class="puzzle-rule-badge">1</span>
+                <div>
+                  <strong style="display: block; color: var(--text-0);">Connect Every Matching Pair</strong>
+                  <span style="font-size: 0.9rem; color: var(--text-1);">Drag orthogonally between nodes sharing a color and geometric glyph.</span>
+                </div>
+              </div>
+              <div class="puzzle-rule-item">
+                <span class="puzzle-rule-badge">2</span>
+                <div>
+                  <strong style="display: block; color: var(--text-0);">100% Open-Cell Coverage</strong>
+                  <span style="font-size: 0.9rem; color: var(--text-1);">Route cleanly around dark Sculpted-Slate Monoliths until no empty cell remains unlit.</span>
+                </div>
+              </div>
+              <div class="puzzle-rule-item">
+                <span class="puzzle-rule-badge">3</span>
+                <div>
+                  <strong style="display: block; color: var(--text-0);">Dual-Mode Ghost Hints</strong>
+                  <span style="font-size: 0.9rem; color: var(--text-1);">Tap <strong>Hint</strong> to reveal a glowing golden ghost path you can trace yourself &mdash; or tap <strong>Fill Path</strong> to snap it in place.</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Game Modes & Mechanics -->
+    <section class="section" id="features" aria-labelledby="features-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Depth &amp; Atmosphere</span>
+            <h2 class="section-title" id="features-title">Three Modes, Six Spatial Mechanics</h2>
+            <p class="section-lead">From tranquil 4&times;4 warm-ups to multi-layer portals, bridges, and conduits across 9 chapters.</p>
+          </div>
+        </div>
+
+        <div class="grid-3" style="margin-bottom: 26px;">
+          <article class="glass-card feature-card">
+            <span class="status-pill status-pill-cyan" style="align-self: flex-start;">Mode 01</span>
+            <h3>Mindful Campaign</h3>
+            <p>135 handcrafted levels spanning 9 scenic chapters along an S-curve sky journey, earning up to 405 stars at your own pace.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <span class="status-pill" style="align-self: flex-start;">Mode 02</span>
+            <h3>Daily Zen Trio</h3>
+            <p>Three fresh deterministic puzzles every day &mdash; calm, balanced, and challenge tiers &mdash; with a monthly calendar and Streak Shields.</p>
+          </article>
+          <article class="glass-card feature-card">
+            <span class="status-pill status-pill-live" style="align-self: flex-start;">Mode 03 &bull; 0 Forced Ads</span>
+            <h3>Endless Zen</h3>
+            <p>Deterministic 5&times;5, 6&times;6, and 7&times;7 flow puzzles whenever you want pure meditative routing &mdash; 100% free of forced ads.</p>
+          </article>
+        </div>
+
+        <div class="grid-3">
+          <article class="glass-card feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <rect x="4" y="4" width="16" height="16" rx="2"/><path d="M7 7l10 10M17 7L7 17"/>
+              </svg>
+            </div>
+            <h3>Sculpted-Slate Monoliths</h3>
+            <p>High-contrast chamfered slate blocks carved into the grid that bend routes and anchor spatial symmetry.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon-box feature-icon-box-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M3 12h18M12 3v7M12 14v7"/>
+              </svg>
+            </div>
+            <h3>Overpass Bridges</h3>
+            <p>Two-channel crossings letting horizontal and vertical energy streams pass over and under cleanly without colliding.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon-box feature-icon-box-emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="7" cy="12" r="4"/><circle cx="17" cy="12" r="4"/><path d="M11 12h2" stroke-dasharray="2 2"/>
+              </svg>
+            </div>
+            <h3>Portals &amp; Relays</h3>
+            <p>Split paths across paired dimensional portals and route through intermediate relay waypoints to complete the circuit.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon-box">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M4 9h16M4 15h16"/>
+              </svg>
+            </div>
+            <h3>Etched Conduits</h3>
+            <p>Locked directional grooves etched into glass tiles that accept paths only along their carved orientation.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon-box feature-icon-box-amber">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M12 3l2.2 4.5L19 8.2l-3.5 3.4.8 4.8L12 14l-4.3 2.4.8-4.8L5 8.2l4.8-.7L12 3z"/>
+              </svg>
+            </div>
+            <h3>Living Biomes &amp; Weather</h3>
+            <p>Seven parallax horizons with Torii shrines, sakura petals, fireflies, shooting stars, mirror water, and 6 dynamic weather states.</p>
+          </article>
+
+          <article class="glass-card feature-card">
+            <div class="feature-icon-box feature-icon-box-emerald">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/>
+              </svg>
+            </div>
+            <h3>Pentatonic Soundscape</h3>
+            <p>Procedural C-Major pentatonic node chimes paired with gentle ambient piano, soft rainfall, and meditative Zen drone.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- Screenshots & Artwork Gallery -->
+    <section class="section" id="screenshots" aria-labelledby="screenshots-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Visual Showcase</span>
+            <h2 class="section-title" id="screenshots-title">Inside Node Router</h2>
+            <p class="section-lead">Click any artwork or real Android capture to inspect it full-screen.</p>
+          </div>
+        </div>
+
+        <div class="banner-gallery">
+          <button class="banner-shot" type="button" data-lightbox-src="../assets/images/node-router/feature-graphic.jpg" data-lightbox-caption="Node Router Feature Graphic — Moonlit Kyoto Sakura &amp; Luminous Grids">
+            <img src="../assets/images/node-router/feature-graphic.jpg" alt="Node Router feature graphic with cherry blossoms, full moon, and twin glowing puzzle boards" width="1024" height="500" loading="lazy">
+            <span class="banner-shot-caption">
+              <strong>Moonlit Kyoto Feature Banner</strong>
+              <span>7 Biomes &bull; 135 Levels</span>
+            </span>
+          </button>
+
+          <button class="banner-shot" type="button" data-lightbox-src="../assets/images/node-router/key-art.jpg" data-lightbox-caption="Node Router Key Art — Twilight Pine Ridge &amp; Floating Prisms">
+            <img src="../assets/images/node-router/key-art.jpg" alt="Node Router twilight pine mountain landscape with glowing floating crystal prisms" width="1024" height="495" loading="lazy">
+            <span class="banner-shot-caption">
+              <strong>Twilight Horizon Key Art</strong>
+              <span>Prisms &amp; Starlit Peaks</span>
+            </span>
+          </button>
+        </div>
+
+        <div class="screenshots-grid">
+          <button class="shot-card" type="button" data-lightbox-src="../assets/images/node-router/screen-01-moonlit-mist.png" data-lightbox-caption="Moonlit Mist — Sunbeams, Sculpted-Slate Monoliths, and Colorblind Node Glyphs">
+            <img src="../assets/images/node-router/screen-01-moonlit-mist.png" alt="Android gameplay screenshot in Moonlit Mist biome showing sunbeams and geometric glyphs on nodes" width="539" height="749" loading="lazy">
+            <span class="shot-card-caption">
+              <strong>Moonlit Mist</strong>
+              <span>Sculpted Monoliths &amp; Glyphs</span>
+            </span>
+          </button>
+
+          <button class="shot-card" type="button" data-lightbox-src="../assets/images/node-router/screen-02-ghost-hint.png" data-lightbox-caption="Dual-Mode Ghost Hint — Glowing Gold Hint Ribbon Ready to Trace or Fill">
+            <img src="../assets/images/node-router/screen-02-ghost-hint.png" alt="Android gameplay screenshot showing glowing translucent Ghost Hint ribbon across the smoked-glass grid" width="539" height="749" loading="lazy">
+            <span class="shot-card-caption">
+              <strong>Dual-Mode Ghost Hint</strong>
+              <span>Trace Yourself or Fill Path</span>
+            </span>
+          </button>
+
+          <button class="shot-card" type="button" data-lightbox-src="../assets/images/node-router/screen-03-kyoto-flow.png" data-lightbox-caption="Kyoto Dusk — Blooming Sakura Tree, Pagoda Horizon, and Active Luminous Circuits">
+            <img src="../assets/images/node-router/screen-03-kyoto-flow.png" alt="Android gameplay screenshot in Kyoto Dusk biome with plum twilight sky and bright glowing paths" width="539" height="749" loading="lazy">
+            <span class="shot-card-caption">
+              <strong>Kyoto Dusk Flow</strong>
+              <span>Sakura &amp; Pagoda Horizon</span>
+            </span>
+          </button>
+
+          <button class="shot-card" type="button" data-lightbox-src="../assets/images/node-router/screen-04-aurora-starlight.png" data-lightbox-caption="Aurora Starlight — Northern Emerald Glow &amp; Snowy Pine Ridge">
+            <img src="../assets/images/node-router/screen-04-aurora-starlight.png" alt="Android gameplay screenshot in Aurora Starlight biome with teal northern glow and snow-capped pines" width="539" height="749" loading="lazy">
+            <span class="shot-card-caption">
+              <strong>Aurora Starlight</strong>
+              <span>Emerald Sky &amp; Mirror Water</span>
+            </span>
+          </button>
+
+          <button class="shot-card" type="button" data-lightbox-src="../assets/images/node-router/screen-05-twilight-rain.png" data-lightbox-caption="Dynamic Weather — Gentle Diagonal Rain &amp; Torii Gates Beneath Twilight Clouds">
+            <img src="../assets/images/node-router/screen-05-twilight-rain.png" alt="Android gameplay screenshot during gentle twilight rainfall over Torii gates with active Ghost Hint" width="539" height="749" loading="lazy">
+            <span class="shot-card-caption">
+              <strong>Twilight Rain</strong>
+              <span>6-State Living Weather</span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Calm By Design -->
+    <section class="section" id="calm-design" aria-labelledby="calm-title">
+      <div class="container">
+        <div class="glass-card" style="padding: clamp(24px, 4vw, 42px);">
+          <div class="section-head" style="margin-bottom: 24px;">
+            <div>
+              <span class="section-kicker">Player-First Design</span>
+              <h2 class="section-title" id="calm-title">Calm By Design</h2>
+              <p class="section-lead">Node Router deliberately rejects high-pressure mobile game tropes.</p>
+            </div>
+          </div>
+
+          <div class="grid-3">
+            <div>
+              <h3 style="font-size: 1.08rem; margin-bottom: 6px; color: var(--cyan);">Zero Timers &amp; Quiet Onboarding</h3>
+              <p style="color: var(--text-1); font-size: 0.93rem;">Your first 5 introductory puzzles stay completely quiet with zero struggle popups or ad prompts &mdash; just pure routing.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 1.08rem; margin-bottom: 6px; color: var(--amber);">Velvet-Rope Monetization</h3>
+              <p style="color: var(--text-1); font-size: 0.93rem;">No banner ads, no countdown FOMO offers, no subscriptions, and strictly zero forced ads inside Endless Zen mode.</p>
+            </div>
+            <div>
+              <h3 style="font-size: 1.08rem; margin-bottom: 6px; color: var(--emerald);">Offline-First + Quiet Hours</h3>
+              <p style="color: var(--text-1); font-size: 0.93rem;">Local atomic saves work anywhere, optional notifications stay silent from 10 PM to 8 AM, and Play Games Cloud Save syncs safely.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Play Games Achievements (All 16 / 1,000 XP) -->
+    <section class="section section-deferred" id="achievements" aria-labelledby="achievements-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Google Play Games Services v2</span>
+            <h2 class="section-title" id="achievements-title">16 Achievements &bull; 1,000 XP</h2>
+            <p class="section-lead">Milestones celebrating curiosity, daily stillness, biome discovery, and pure unassisted solves.</p>
+          </div>
+          <span class="status-pill status-pill-cyan">15 Revealed &bull; 1 Secret</span>
+        </div>
+
+        <div class="achievements-grid">
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_01_first_spark.png" alt="First Spark achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">First Spark</h3>
+                <span class="achievement-xp">10 XP</span>
+              </div>
+              <p class="achievement-desc">Complete your very first circuit.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_02_quiet_rhythm.png" alt="Quiet Rhythm achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Quiet Rhythm</h3>
+                <span class="achievement-xp">20 XP</span>
+              </div>
+              <p class="achievement-desc">Complete the five introductory puzzles.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_03_prism_keeper.png" alt="Prism Keeper achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Prism Keeper</h3>
+                <span class="achievement-xp">15 XP</span>
+              </div>
+              <p class="achievement-desc">Harvest Prisms from the Zen Shrine.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_04_new_horizons.png" alt="New Horizons achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">New Horizons</h3>
+                <span class="achievement-xp">25 XP</span>
+              </div>
+              <p class="achievement-desc">Unlock a second living biome.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_05_morning_ritual.png" alt="Morning Ritual achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Morning Ritual</h3>
+                <span class="achievement-xp">20 XP</span>
+              </div>
+              <p class="achievement-desc">Complete your first Daily Zen puzzle.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_06_chapter_1_harmonized.png" alt="Chapter I Harmonized achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Chapter I Harmonized</h3>
+                <span class="achievement-xp">50 XP</span>
+              </div>
+              <p class="achievement-desc">Complete all 15 puzzles in Chapter I.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_07_sculptor_of_light.png" alt="Sculptor of Light achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Sculptor of Light</h3>
+                <span class="achievement-xp">35 XP</span>
+              </div>
+              <p class="achievement-desc">Unlock a custom node style in the Zen Shop.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_08_wayfinder.png" alt="Wayfinder achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Wayfinder</h3>
+                <span class="achievement-xp">95 XP</span>
+              </div>
+              <p class="achievement-desc">Complete 75 campaign puzzles.</p>
+              <div class="achievement-meta">
+                <span class="achievement-chip">Incremental: 75</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_09_grand_circuit.png" alt="Grand Circuit achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Grand Circuit</h3>
+                <span class="achievement-xp">150 XP</span>
+              </div>
+              <p class="achievement-desc">Complete all 135 campaign puzzles.</p>
+              <div class="achievement-meta">
+                <span class="achievement-chip">Incremental: 135</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_10_starlight_seeker.png" alt="Starlight Seeker achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Starlight Seeker</h3>
+                <span class="achievement-xp">80 XP</span>
+              </div>
+              <p class="achievement-desc">Earn 225 stars across the campaign.</p>
+              <div class="achievement-meta">
+                <span class="achievement-chip">Incremental: 225</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_11_total_harmony.png" alt="Total Harmony achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Total Harmony</h3>
+                <span class="achievement-xp">150 XP</span>
+              </div>
+              <p class="achievement-desc">Earn all 405 stars across the campaign.</p>
+              <div class="achievement-meta">
+                <span class="achievement-chip">Incremental: 405</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_12_daily_trio.png" alt="Daily Trio achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Daily Trio</h3>
+                <span class="achievement-xp">40 XP</span>
+              </div>
+              <p class="achievement-desc">Complete all three Daily Zen tiers in a single day.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_13_seven_day_stillness.png" alt="Seven-Day Stillness achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Seven-Day Stillness</h3>
+                <span class="achievement-xp">80 XP</span>
+              </div>
+              <p class="achievement-desc">Reach a 7-day Daily Zen streak.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_14_boundless_flow.png" alt="Boundless Flow achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Boundless Flow</h3>
+                <span class="achievement-xp">70 XP</span>
+              </div>
+              <p class="achievement-desc">Solve 25 puzzles in Endless Zen.</p>
+              <div class="achievement-meta">
+                <span class="achievement-chip">Incremental: 25</span>
+              </div>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_15_living_sky_master.png" alt="Living Sky Master achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name">Living Sky Master</h3>
+                <span class="achievement-xp">120 XP</span>
+              </div>
+              <p class="achievement-desc">Unlock seven living biomes.</p>
+            </div>
+          </article>
+
+          <article class="glass-card achievement-card achievement-secret" data-revealed="false" id="secret-achievement">
+            <img class="achievement-icon" src="../assets/images/node-router/achievements/ach_16_pure_clarity.png" alt="Pure Clarity hidden achievement icon" width="256" height="256" loading="lazy">
+            <div class="achievement-body">
+              <div class="achievement-top">
+                <h3 class="achievement-name" data-secret-title>Secret Achievement</h3>
+                <span class="achievement-xp">40 XP</span>
+              </div>
+              <p class="achievement-desc" data-secret-desc>Hidden milestone &mdash; reveal to inspect unlock criteria.</p>
+              <button class="reveal-secret-btn" type="button" id="reveal-secret-btn" aria-expanded="false">Reveal Secret</button>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ & Technical Specs -->
+    <section class="section section-deferred" id="faq" aria-labelledby="faq-title">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="section-kicker">Details &amp; Support</span>
+            <h2 class="section-title" id="faq-title">Frequently Asked Questions</h2>
+          </div>
+        </div>
+
+        <div class="faq-layout">
+          <div class="faq-list">
+            <details class="faq-item" open>
+              <summary>When will Node Router launch on Google Play?</summary>
+              <div class="faq-answer">
+                Node Router is currently in active Google Play Closed Testing ahead of full Production release. If you would like an early testing invite or launch ping, email <a href="mailto:kazi.aman@proton.me?subject=Node%20Router%20Closed%20Testing">kazi.aman@proton.me</a>.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Can I play offline without an account?</summary>
+              <div class="faq-answer">
+                Yes. Campaign levels, Endless Zen, and local progress work completely offline with atomic local saves. Google Play Games Services v2 Cloud Save and Achievements are optional enhancements for syncing across Android devices.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>How do ads and in-app purchases work?</summary>
+              <div class="faq-answer">
+                There are no banner ads, no subscriptions, and zero forced ads in Endless Zen. Optional rewarded hints or Prisms exist alongside a single permanent Ad-Free / Supporter unlock via Google Play Billing.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Does Node Router include colorblind support?</summary>
+              <div class="faq-answer">
+                Yes. Every node pair can display crisp geometric glyphs (circles, diamonds, triangles, squares, and more) alongside distinct color palettes so puzzles stay unambiguous for everyone.
+              </div>
+            </details>
+
+            <details class="faq-item">
+              <summary>Where is the Node Router Privacy Policy hosted?</summary>
+              <div class="faq-answer">
+                The official privacy policy is permanently hosted at <a href="https://kaziamanul.github.io/node-router/privacy.html">kaziamanul.github.io/node-router/privacy.html</a>. For any data or support questions, email <a href="mailto:kazi.aman@proton.me">kazi.aman@proton.me</a>.
+              </div>
+            </details>
+          </div>
+
+          <aside class="glass-card specs-card" aria-label="Game specifications">
+            <h3 style="font-size: 1.2rem;">Release Specifications</h3>
+            <div class="specs-list">
+              <div class="spec-row">
+                <span class="spec-label">Title</span>
+                <span class="spec-value">Node Router</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Developer</span>
+                <span class="spec-value">Kazi Aman</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Platform</span>
+                <span class="spec-value">Android (Google Play)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Status</span>
+                <span class="spec-value">Closed Testing &bull; Coming Soon</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Campaign</span>
+                <span class="spec-value">135 Levels / 9 Chapters</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Cloud &amp; Achievements</span>
+                <span class="spec-value">Play Games v2 (16 / 1,000 XP)</span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Support Email</span>
+                <span class="spec-value"><a href="mailto:kazi.aman@proton.me">kazi.aman@proton.me</a></span>
+              </div>
+              <div class="spec-row">
+                <span class="spec-label">Privacy Policy</span>
+                <span class="spec-value"><a href="https://kaziamanul.github.io/node-router/privacy.html">privacy.html</a></span>
+              </div>
+            </div>
+            <div class="btn-row" style="margin-top: 6px;">
+              <a class="btn btn-secondary btn-sm" href="https://kaziamanul.github.io/node-router/privacy.html" style="width: 100%;">Read Privacy Policy</a>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div class="brand-group">
+          <img class="brand-mark" src="../assets/images/node-router/icon-192.png" alt="" width="34" height="34" aria-hidden="true">
+          <div class="brand-text">
+            <span class="brand-name">Node Router</span>
+            <span class="brand-sub">A Zen Path Puzzle by Kazi Aman</span>
+          </div>
+        </div>
+        <nav class="footer-links" aria-label="Footer links">
+          <a href="../">Kazi Aman Studio</a>
+          <a href="https://kaziamanul.github.io/node-router/privacy.html">Privacy Policy</a>
+          <a href="mailto:kazi.aman@proton.me">Support: kazi.aman@proton.me</a>
+          <a href="https://github.com/kaziamanul" target="_blank" rel="noopener noreferrer">GitHub</a>
+        </nav>
+      </div>
+      <div class="footer-note">
+        <span>&copy; 2026 Kazi Aman. All rights reserved.</span>
+        <span>Google Play and the Google Play logo are trademarks of Google LLC.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Native Screenshot Lightbox -->
+  <dialog class="lightbox" id="media-lightbox" aria-labelledby="lightbox-caption">
+    <div class="lightbox-inner">
+      <div class="lightbox-bar">
+        <p class="lightbox-caption" id="lightbox-caption"></p>
+        <button class="icon-btn" id="lightbox-close" type="button" aria-label="Close image preview">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true">
+            <path d="M18 6L6 18M6 6l12 12"/>
+          </svg>
+        </button>
+      </div>
+      <div class="lightbox-stage">
+        <img id="lightbox-img" src="../assets/images/node-router/key-art.jpg" alt="" width="1024" height="495">
+      </div>
+      <div class="lightbox-nav">
+        <button class="btn btn-secondary btn-sm" id="lightbox-prev" type="button">Previous</button>
+        <span id="lightbox-counter" style="font-size: 0.85rem; color: #94a3b8;">1 / 7</span>
+        <button class="btn btn-secondary btn-sm" id="lightbox-next" type="button">Next</button>
+      </div>
+    </div>
+  </dialog>
+
+  <script src="../assets/js/main.js" defer></script>
+  <script src="../assets/js/puzzle-demo.js" defer></script>
+</body>
+</html>
