@@ -360,7 +360,7 @@ ol {
   display: flex;
   align-items: center;
   gap: 12px;
-  min-width: 0;
+  flex-shrink: 0;
 }
 
 .brand-link {
@@ -413,6 +413,7 @@ ol {
   color: var(--text-1);
   font-size: 0.84rem;
   font-weight: 600;
+  white-space: nowrap;
   text-decoration: none;
   transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease;
 }
@@ -1876,7 +1877,7 @@ dialog.lightbox::backdrop {
   }
 }
 
-@media (max-width: 840px) {
+@media (max-width: 1180px) {
   .menu-toggle {
     display: inline-flex;
   }
@@ -1899,7 +1900,9 @@ dialog.lightbox::backdrop {
   .site-nav[data-open='true'] {
     display: flex;
   }
+}
 
+@media (max-width: 840px) {
   .biome-switcher {
     display: none;
   }
